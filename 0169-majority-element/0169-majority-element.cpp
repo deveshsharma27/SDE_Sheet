@@ -3,20 +3,36 @@ public:
     int majorityElement(vector<int>& nums) {
         int n = nums.size();
 
-        unordered_map<int , int>mpp;
-        for(int num : nums){
-            mpp[num]++;
-        }
-        
-        int ans=0;
-        for(auto it : mpp){
-            int freq = it.second;
+        int ele = nums[0];
+        int cnt = 1;
 
-            if(freq> n/2){
-             ans = it.first;
-             break;
+        for (int i = 1; i < n; i++) {
+            if (nums[i] == ele)
+                cnt++;
+            else {
+                cnt--;
+                if (cnt == 0) {
+                    ele = nums[i];
+                    cnt = 1;
+                }
             }
         }
-     return ans;
+        return ele;
+
+        //     unordered_map<int , int>mpp;
+        //     for(int num : nums){
+        //         mpp[num]++;
+        //     }
+
+        //     int ans=0;
+        //     for(auto it : mpp){
+        //         int freq = it.second;
+
+        //         if(freq> n/2){
+        //          ans = it.first;
+        //          break;
+        //         }
+        //     }
+        //  return ans;
     }
 };
